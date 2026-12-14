@@ -29,30 +29,24 @@ export function TopNavBar({
   employeeName,
 }: TopNavBarProps) {
   return (
-    <header className="sticky top-0 z-30 border-b border-[#E3E3DF] bg-white">
-      <div className="mx-auto flex h-14 max-w-[1360px] items-center justify-between px-6">
+    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
+      <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between px-6">
         <div className="flex items-center gap-8">
           <div className="flex items-center gap-2.5">
             <div
               aria-hidden="true"
-              className="flex h-7 w-7 items-center justify-center rounded-[4px] bg-[#164E33] text-white"
+              className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-400 to-brand-600 text-sm font-black text-white shadow-md shadow-brand-600/30"
             >
-              <svg
-                className="h-4 w-4"
-                viewBox="0 0 16 16"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-              >
-                <rect x="2" y="2" width="5" height="5" />
-                <rect x="9" y="2" width="5" height="5" />
-                <rect x="2" y="9" width="5" height="5" />
-                <rect x="9" y="9" width="5" height="5" fill="currentColor" />
-              </svg>
+              A
             </div>
-            <span className="text-[15px] font-bold tracking-tight text-neutral-900">
-              ShiftGrid
-            </span>
+            <div>
+              <p className="text-sm font-extrabold leading-tight tracking-tight text-slate-900">
+                AttendX
+              </p>
+              <p className="text-[10px] font-medium text-slate-500">
+                Attendance Suite
+              </p>
+            </div>
           </div>
 
           <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
@@ -63,10 +57,10 @@ export function TopNavBar({
                   key={item}
                   type="button"
                   onClick={() => onSelectTab(item)}
-                  className={`rounded-[4px] px-3 py-1.5 text-[13px] font-medium transition-colors ${
+                  className={`rounded-xl px-3.5 py-2 text-[13px] font-semibold transition-colors ${
                     isActive
-                      ? "bg-[#F3F3F0] text-neutral-900"
-                      : "text-neutral-600 hover:bg-[#F7F7F5] hover:text-neutral-900"
+                      ? "bg-brand-50 text-brand-700"
+                      : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                   }`}
                 >
                   {item}
@@ -80,7 +74,7 @@ export function TopNavBar({
           <button
             type="button"
             onClick={onOpenReportDrawer}
-            className="inline-flex items-center gap-2 rounded-[4px] border border-[#164E33] bg-[#164E33] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#113D28]"
+            className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2 text-xs font-bold text-white shadow-md shadow-brand-600/25 transition hover:bg-brand-700 active:scale-[.99]"
           >
             <svg
               className="h-3.5 w-3.5"
@@ -102,7 +96,7 @@ export function TopNavBar({
           <div
             title={employeeName}
             aria-label={`Signed in as ${employeeName}`}
-            className="flex h-8 w-8 items-center justify-center rounded-[4px] border border-[#D4D4CE] bg-[#F7F7F5] font-mono text-xs font-semibold text-neutral-800"
+            className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 font-mono text-xs font-bold text-brand-700 ring-1 ring-brand-200"
           >
             {initials}
           </div>

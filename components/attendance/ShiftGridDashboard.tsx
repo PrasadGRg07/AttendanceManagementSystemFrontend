@@ -33,7 +33,7 @@ export function ShiftGridDashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F6F3] font-sans text-neutral-900 antialiased">
+    <div className="min-h-screen bg-slate-100 font-sans text-slate-800 antialiased">
       <TopNavBar
         activeTab={activeTab}
         onSelectTab={handleSelectTab}

@@ -57,34 +57,34 @@ export function ShiftStatusBanner({ employee }: ShiftStatusBannerProps) {
 
   const pillStyles =
     shiftState === "Checked-In"
-      ? "border-[#B7DEC7] bg-[#EEF7F1] text-[#164E33]"
+      ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200"
       : shiftState === "On Break"
-        ? "border-[#F3D59B] bg-[#FEF7E6] text-[#9A5B06]"
-        : "border-[#D9D9D4] bg-[#F3F3F0] text-neutral-700";
+        ? "bg-amber-50 text-amber-700 ring-1 ring-amber-200"
+        : "bg-slate-100 text-slate-600 ring-1 ring-slate-200";
 
   const dotStyles =
     shiftState === "Checked-In"
-      ? "bg-[#164E33]"
+      ? "bg-emerald-500"
       : shiftState === "On Break"
-        ? "bg-[#D97706]"
-        : "bg-neutral-500";
+        ? "bg-amber-500"
+        : "bg-slate-400";
 
   return (
     <section
       aria-label="Live Shift Status"
-      className="rounded-[4px] border border-[#E3E3DF] bg-white p-5"
+      className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-300/30"
     >
       <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
         <div className="space-y-2">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-lg font-bold tracking-tight text-neutral-900">
+            <h1 className="text-xl font-extrabold tracking-tight text-slate-900">
               {employee.name}
             </h1>
-            <span className="rounded-[4px] border border-[#E3E3DF] bg-[#F7F7F5] px-2 py-0.5 font-mono text-xs font-medium text-neutral-700">
+            <span className="rounded-lg bg-slate-100 px-2.5 py-0.5 font-mono text-xs font-semibold text-slate-700 ring-1 ring-slate-200">
               {employee.employeeId}
             </span>
             <span
-              className={`inline-flex items-center gap-1.5 rounded-[4px] border px-2.5 py-0.5 text-xs font-semibold ${pillStyles}`}
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 text-xs font-semibold ${pillStyles}`}
             >
               <span
                 aria-hidden="true"
@@ -132,7 +132,7 @@ export function ShiftStatusBanner({ employee }: ShiftStatusBannerProps) {
               type="button"
               disabled={shiftState === "Checked Out"}
               onClick={handleBreakToggle}
-              className="rounded-[4px] border border-[#D4D4CE] bg-white px-4 py-2 text-xs font-semibold text-neutral-800 transition-colors hover:bg-[#F7F7F5] disabled:cursor-not-allowed disabled:opacity-45"
+              className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45"
             >
               {shiftState === "On Break" ? "Resume Shift" : "Start Break"}
             </button>
@@ -140,10 +140,10 @@ export function ShiftStatusBanner({ employee }: ShiftStatusBannerProps) {
             <button
               type="button"
               onClick={handleCheckToggle}
-              className={`rounded-[4px] border px-4 py-2 text-xs font-semibold transition-colors ${
+              className={`rounded-xl px-4 py-2.5 text-xs font-bold transition active:scale-[.99] ${
                 shiftState === "Checked Out"
-                  ? "border-[#164E33] bg-[#164E33] text-white hover:bg-[#113D28]"
-                  : "border-[#9A5B06] bg-[#FEF7E6] text-[#9A5B06] hover:bg-[#FDECC8]"
+                  ? "bg-brand-600 text-white shadow-lg shadow-brand-600/25 hover:bg-brand-700"
+                  : "bg-amber-50 text-amber-700 ring-1 ring-amber-200 hover:bg-amber-100"
               }`}
             >
               {shiftState === "Checked Out" ? "Check In" : "Check Out"}

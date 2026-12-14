@@ -65,9 +65,9 @@ export function ReportDrawer({
           onClose();
         }
       }}
-      className="fixed inset-0 z-50 flex justify-end bg-neutral-900/25"
+      className="fixed inset-0 z-50 flex justify-end bg-slate-900/50 backdrop-blur-sm"
     >
-      <aside className="flex h-full w-full max-w-md flex-col justify-between border-l border-[#E3E3DF] bg-white">
+      <aside className="flex h-full w-full max-w-md flex-col justify-between border-l border-slate-200 bg-white shadow-2xl">
         <div className="overflow-y-auto p-6">
           <div className="flex items-center justify-between border-b border-[#ECECE8] pb-4">
             <div>
@@ -183,7 +183,7 @@ export function ReportDrawer({
           <button
             type="submit"
             form="report-export-form"
-            className="rounded-[4px] border border-[#164E33] bg-[#164E33] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#113D28]"
+            className="rounded-xl bg-brand-600 px-4 py-2 text-xs font-bold text-white shadow-md shadow-brand-600/25 transition hover:bg-brand-700"
           >
             {format === "PDF" ? "Print / Save PDF" : `Download ${format}`}
           </button>

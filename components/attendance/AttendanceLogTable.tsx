@@ -41,9 +41,9 @@ export function AttendanceLogTable({
   return (
     <section
       aria-label="Personal Attendance Log"
-      className="rounded-[4px] border border-[#E3E3DF] bg-white"
+      className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-300/30"
     >
-      <div className="flex flex-col justify-between gap-4 border-b border-[#E3E3DF] p-5 lg:flex-row lg:items-center">
+      <div className="flex flex-col justify-between gap-4 border-b border-slate-200 p-6 lg:flex-row lg:items-center">
         <div>
           <h2 className="text-sm font-bold tracking-tight text-neutral-900">
             Personal Attendance Log
@@ -74,10 +74,10 @@ export function AttendanceLogTable({
                   key={option}
                   type="button"
                   onClick={() => setFilter(option)}
-                  className={`rounded-[4px] border px-2.5 py-1 text-xs font-medium transition-colors ${
+                  className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors ${
                     active
-                      ? "border-[#164E33] bg-[#164E33] text-white"
-                      : "border-[#D4D4CE] bg-white text-neutral-700 hover:bg-[#F7F7F5]"
+                      ? "bg-brand-600 text-white shadow-sm shadow-brand-600/25"
+                      : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
                   }`}
                 >
                   {option}
@@ -86,25 +86,25 @@ export function AttendanceLogTable({
             })}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 border-l border-[#ECECE8] pl-3">
+          <div className="flex flex-wrap items-center gap-2 border-l border-slate-200 pl-3">
             <button
               type="button"
               onClick={() => handleDirectDownload("Excel")}
-              className="rounded-[4px] border border-[#D4D4CE] bg-white px-3 py-1.5 text-xs font-semibold text-neutral-800 transition-colors hover:bg-[#F7F7F5]"
+              className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
             >
               Download Excel
             </button>
             <button
               type="button"
               onClick={() => handleDirectDownload("CSV")}
-              className="rounded-[4px] border border-[#D4D4CE] bg-white px-3 py-1.5 text-xs font-semibold text-neutral-800 transition-colors hover:bg-[#F7F7F5]"
+              className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
             >
               Download CSV
             </button>
             <button
               type="button"
               onClick={() => onOpenReportDesign(filteredRecords)}
-              className="rounded-[4px] border border-[#164E33] bg-[#EEF7F1] px-3 py-1.5 text-xs font-semibold text-[#164E33] transition-colors hover:bg-[#E1F1E7]"
+              className="rounded-xl bg-brand-50 px-3 py-1.5 text-xs font-bold text-brand-700 ring-1 ring-brand-200 transition hover:bg-brand-100"
             >
               In-Report Design
             </button>
@@ -130,10 +130,10 @@ export function AttendanceLogTable({
               const hasOvertime = row.overtime.startsWith("+");
               const statusStyle =
                 row.status === "On Time"
-                  ? "border-[#B7DEC7] bg-[#EEF7F1] text-[#164E33]"
+                  ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200"
                   : row.status === "Late"
-                    ? "border-[#F3D59B] bg-[#FEF7E6] text-[#9A5B06]"
-                    : "border-[#D9D9D4] bg-[#F3F3F0] text-neutral-700";
+                    ? "bg-amber-50 text-amber-700 ring-1 ring-amber-200"
+                    : "bg-slate-100 text-slate-600 ring-1 ring-slate-200";
 
               return (
                 <tr
@@ -171,7 +171,7 @@ export function AttendanceLogTable({
                   </td>
                   <td className="whitespace-nowrap px-5 py-3.5">
                     <span
-                      className={`inline-flex items-center rounded-[4px] border px-2 py-0.5 text-[11px] font-semibold ${statusStyle}`}
+                      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${statusStyle}`}
                     >
                       {row.status}
                     </span>
