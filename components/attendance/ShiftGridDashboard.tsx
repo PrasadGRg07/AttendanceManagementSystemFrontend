@@ -10,8 +10,11 @@ import {
 } from "@/lib/attendance";
 import { clearStoredSession } from "@/lib/auth";
 import { AttendanceLogTable } from "./AttendanceLogTable";
+import { LeaveRequestsView } from "./LeaveRequestsView";
 import { MonthlySummaryRow } from "./MonthlySummaryRow";
+import { MyReportsView } from "./MyReportsView";
 import { ReportDrawer } from "./ReportDrawer";
+import { ShiftScheduleView } from "./ShiftScheduleView";
 import { ShiftStatusBanner } from "./ShiftStatusBanner";
 import { TopNavBar, type NavTab } from "./TopNavBar";
 
@@ -31,9 +34,6 @@ export function ShiftGridDashboard() {
 
   const handleSelectTab = (tab: NavTab) => {
     setActiveTab(tab);
-    if (tab !== "My Attendance") {
-      showToast(`${tab} view selected`);
-    }
   };
 
   const handleOpenReportDrawer = (records?: AttendanceRecord[]) => {
@@ -53,12 +53,23 @@ export function ShiftGridDashboard() {
       />
 
       <main className="mx-auto max-w-[1360px] space-y-5 px-6 py-6">
-        <ShiftStatusBanner employee={EMPLOYEE_PROFILE} />
-        <MonthlySummaryRow />
-        <AttendanceLogTable
-          records={ATTENDANCE_RECORDS}
-          onOpenReportDesign={(filtered) => handleOpenReportDrawer(filtered)}
-        />
+        {activeTab === "My Attendance" && (
+          <>
+            <ShiftStatusBanner employee={EMPLOYEE_PROFILE} />
+            <MonthlySummaryRow />
+            <AttendanceLogTable
+              records={ATTENDANCE_RECORDS}
+              onOpenReportDesign={(filtered) => handleOpenReportDrawer(filtered)}
+            />
+          </>
+        )}
+        {activeTab === "Shift Schedule" && (
+          <ShiftScheduleView employee={EMPLOYEE_PROFILE} />
+        )}
+        {activeTab === "Leave & Requests" && <LeaveRequestsView />}
+        {activeTab === "My Reports" && (
+          <MyReportsView employee={EMPLOYEE_PROFILE} />
+        )}
       </main>
 
       <ReportDrawer
