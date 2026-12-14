@@ -8,6 +8,9 @@ import {
   MONTHLY_SUMMARY,
   downloadAttendanceFile,
 } from "@/lib/attendance";
+import { LeaveRequestsView } from "./LeaveRequestsView";
+import { MyReportsView } from "./MyReportsView";
+import { ShiftScheduleView } from "./ShiftScheduleView";
 import type { NavTab } from "./TopNavBar";
 
 type MobileShiftState = "On Time" | "On Break" | "Checked Out";
@@ -78,7 +81,9 @@ export function MobileAttendanceView({
       </header>
 
       <main className="mx-auto max-w-[430px] space-y-3.5 px-4 py-4">
-        {/* 2. Live Shift Status Card */}
+        {activeTab === "My Attendance" && (
+          <>
+            {/* 2. Live Shift Status Card */}
         <section className="rounded-[4px] border border-[#E3E3DF] bg-white p-4">
           <div className="flex items-start justify-between gap-2">
             <div>
@@ -235,6 +240,16 @@ export function MobileAttendanceView({
             </div>
           ))}
         </section>
+          </>
+        )}
+
+        {activeTab === "Shift Schedule" && (
+          <ShiftScheduleView employee={EMPLOYEE_PROFILE} />
+        )}
+        {activeTab === "Leave & Requests" && <LeaveRequestsView />}
+        {activeTab === "My Reports" && (
+          <MyReportsView employee={EMPLOYEE_PROFILE} />
+        )}
       </main>
 
       {/* Sticky 4-Tab Bottom Navigation Bar */}

@@ -71,7 +71,7 @@ export function AdminDashboard() {
 
   useEffect(() => {
     if (ready && (!session || session.role !== "admin")) {
-      router.replace("/");
+      router.replace("/admin/login");
     }
   }, [ready, session, router]);
 
@@ -143,29 +143,23 @@ export function AdminDashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F6F3] font-sans text-neutral-900 antialiased">
+    <div className="min-h-screen bg-slate-100 font-sans text-slate-800 antialiased">
       {/* 1. Compact Top Navigation Bar */}
-      <header className="sticky top-0 z-30 border-b border-[#E3E3DF] bg-white">
-        <div className="mx-auto flex h-14 max-w-[1400px] items-center justify-between px-6">
+      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
+        <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-6">
           <div className="flex items-center gap-8">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-7 w-7 items-center justify-center rounded-[4px] bg-[#164E33] text-white">
-                <svg
-                  className="h-4 w-4"
-                  viewBox="0 0 16 16"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                >
-                  <rect x="2" y="2" width="5" height="5" />
-                  <rect x="9" y="2" width="5" height="5" />
-                  <rect x="2" y="9" width="5" height="5" />
-                  <rect x="9" y="9" width="5" height="5" fill="currentColor" />
-                </svg>
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-400 to-brand-600 text-sm font-black text-white shadow-md shadow-brand-600/30">
+                A
               </div>
-              <span className="text-[15px] font-bold tracking-tight text-neutral-900">
-                ShiftGrid
-              </span>
+              <div>
+                <p className="text-sm font-extrabold leading-tight tracking-tight text-slate-900">
+                  AttendX
+                </p>
+                <p className="text-[10px] font-medium text-slate-500">
+                  Admin Suite
+                </p>
+              </div>
             </div>
 
             <nav aria-label="Admin Navigation" className="hidden gap-1 md:flex">
@@ -179,10 +173,10 @@ export function AdminDashboard() {
                       setActiveNav(tab);
                       if (tab === "Report Designer") setDrawerOpen(true);
                     }}
-                    className={`rounded-[4px] px-3 py-1.5 text-[13px] font-medium transition-colors ${
+                    className={`rounded-xl px-3.5 py-2 text-[13px] font-semibold transition-colors ${
                       active
-                        ? "bg-[#F3F3F0] text-neutral-900"
-                        : "text-neutral-600 hover:bg-[#F7F7F5] hover:text-neutral-900"
+                        ? "bg-brand-50 text-brand-700"
+                        : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                     }`}
                   >
                     {tab}
@@ -196,13 +190,13 @@ export function AdminDashboard() {
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className="rounded-[4px] border border-[#164E33] bg-[#164E33] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#113D28]"
+              className="rounded-xl bg-brand-600 px-4 py-2 text-xs font-bold text-white shadow-md shadow-brand-600/25 transition hover:bg-brand-700"
             >
               Export Report
             </button>
             <div
               title={session.name}
-              className="flex h-8 w-8 items-center justify-center rounded-[4px] border border-[#D4D4CE] bg-[#F7F7F5] font-mono text-xs font-semibold text-neutral-800"
+              className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 font-mono text-xs font-bold text-brand-700 ring-1 ring-brand-200"
             >
               HA
             </div>
@@ -210,9 +204,9 @@ export function AdminDashboard() {
               type="button"
               onClick={() => {
                 clearSession();
-                router.push("/");
+                router.push("/admin/login");
               }}
-              className="rounded-[4px] border border-[#D4D4CE] bg-white px-3 py-1.5 text-xs font-semibold text-neutral-700 hover:bg-[#F7F7F5]"
+              className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
             >
               Sign out
             </button>
@@ -222,19 +216,19 @@ export function AdminDashboard() {
 
       <main className="mx-auto max-w-[1400px] space-y-5 px-6 py-6">
         {/* 2. Page Header */}
-        <section className="flex flex-col justify-between gap-4 rounded-[4px] border border-[#E3E3DF] bg-white p-5 lg:flex-row lg:items-center">
+        <section className="flex flex-col justify-between gap-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-300/30 lg:flex-row lg:items-center">
           <div className="flex flex-wrap items-center gap-3">
-            <h1 className="text-lg font-bold tracking-tight text-neutral-900">
+            <h1 className="text-xl font-extrabold tracking-tight text-slate-900">
               Attendance Overview
             </h1>
-            <span className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#B7DEC7] bg-[#EEF7F1] px-2.5 py-0.5 text-xs font-semibold text-[#164E33]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#164E33]" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-0.5 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
               Live Roster
             </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <div className="flex flex-wrap rounded-[4px] border border-[#E3E3DF] bg-[#F7F7F5] p-0.5">
+            <div className="flex flex-wrap rounded-xl border border-slate-200 bg-slate-50 p-1">
               {GROUPS.map((g) => {
                 const active = g === group;
                 return (
@@ -245,10 +239,10 @@ export function AdminDashboard() {
                       setGroup(g);
                       setPage(1);
                     }}
-                    className={`rounded-[3px] px-3 py-1 text-xs font-medium transition-colors ${
+                    className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors ${
                       active
-                        ? "bg-white text-neutral-900"
-                        : "text-neutral-600 hover:text-neutral-900"
+                        ? "bg-white text-slate-900 shadow-sm"
+                        : "text-slate-600 hover:text-slate-900"
                     }`}
                   >
                     {g}
@@ -256,7 +250,7 @@ export function AdminDashboard() {
                 );
               })}
             </div>
-            <span className="rounded-[4px] border border-[#E3E3DF] bg-white px-3 py-1.5 font-mono text-xs tabular-nums text-neutral-700">
+            <span className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 font-mono text-xs tabular-nums text-slate-700">
               Mon, 2026-12-14
             </span>
           </div>
@@ -265,102 +259,96 @@ export function AdminDashboard() {
         {/* 3. Asymmetric 3-Card Summary Row */}
         <section className="grid grid-cols-1 gap-4 lg:grid-cols-12">
           {/* Wide Daily Attendance Rate Card */}
-          <div className="rounded-[4px] border border-[#E3E3DF] bg-white p-5 lg:col-span-6">
+          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-300/30 lg:col-span-6">
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
                   Daily Attendance Rate
                 </p>
                 <div className="mt-2 flex items-baseline gap-3">
-                  <span className="font-mono text-3xl font-bold tabular-nums text-neutral-900">
+                  <span className="font-mono text-3xl font-extrabold tabular-nums text-slate-900">
                     88.4%
                   </span>
-                  <span className="rounded-[4px] border border-[#B7DEC7] bg-[#EEF7F1] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#164E33]">
+                  <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-700 ring-1 ring-emerald-200">
                     6 On Time
                   </span>
                 </div>
               </div>
-              <span className="font-mono text-xs tabular-nums text-neutral-500">
+              <span className="font-mono text-xs tabular-nums text-slate-500">
                 {ADMIN_ATTENDANCE_RECORDS.length} rostered
               </span>
             </div>
 
-            <div className="mt-5 flex h-2.5 w-full overflow-hidden rounded-[2px] bg-[#EFEFEA]">
-              <div style={{ width: "62%" }} className="bg-[#164E33]" />
+            <div className="mt-5 flex h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+              <div style={{ width: "62%" }} className="bg-emerald-500" />
               <div
                 style={{ width: "25%" }}
-                className="border-l border-white bg-[#D97706]"
+                className="border-l border-white bg-amber-500"
               />
               <div
                 style={{ width: "13%" }}
-                className="border-l border-white bg-[#B91C1C]"
+                className="border-l border-white bg-rose-500"
               />
             </div>
 
             <div className="mt-4 flex flex-wrap gap-6 text-xs">
-              <span className="flex items-center gap-2 text-neutral-600">
-                <span className="h-2.5 w-2.5 rounded-[2px] bg-[#164E33]" />
-                On Time <strong className="font-mono text-neutral-900">5</strong>
+              <span className="flex items-center gap-2 text-slate-600">
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
+                On Time <strong className="font-mono text-slate-900">5</strong>
               </span>
-              <span className="flex items-center gap-2 text-neutral-600">
-                <span className="h-2.5 w-2.5 rounded-[2px] bg-[#D97706]" />
-                Late <strong className="font-mono text-neutral-900">2</strong>
+              <span className="flex items-center gap-2 text-slate-600">
+                <span className="h-2.5 w-2.5 rounded-full bg-amber-500" />
+                Late <strong className="font-mono text-slate-900">2</strong>
               </span>
-              <span className="flex items-center gap-2 text-neutral-600">
-                <span className="h-2.5 w-2.5 rounded-[2px] bg-[#B91C1C]" />
-                Absent <strong className="font-mono text-neutral-900">1</strong>
+              <span className="flex items-center gap-2 text-slate-600">
+                <span className="h-2.5 w-2.5 rounded-full bg-rose-500" />
+                Absent <strong className="font-mono text-slate-900">1</strong>
               </span>
             </div>
           </div>
 
           {/* Avg. Logged Hours Card */}
-          <div className="flex flex-col justify-between rounded-[4px] border border-[#E3E3DF] bg-white p-5 lg:col-span-3">
+          <div className="flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-300/30 lg:col-span-3">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
                 Avg. Logged Hours
               </p>
-              <p className="mt-2 font-mono text-3xl font-bold tabular-nums text-neutral-900">
+              <p className="mt-2 font-mono text-3xl font-extrabold tabular-nums text-slate-900">
                 08h 32m
               </p>
             </div>
-            <div className="mt-4 flex items-center justify-between border-t border-[#ECECE8] pt-3">
-              <span className="text-xs text-neutral-600">Overtime Flagged</span>
-              <span className="rounded-[4px] border border-[#F3D59B] bg-[#FEF7E6] px-2 py-0.5 font-mono text-xs font-semibold tabular-nums text-[#9A5B06]">
+            <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
+              <span className="text-xs text-slate-600">Overtime Flagged</span>
+              <span className="rounded-full bg-amber-50 px-2.5 py-0.5 font-mono text-xs font-semibold tabular-nums text-amber-700 ring-1 ring-amber-200">
                 +03h 27m
               </span>
             </div>
           </div>
 
           {/* Report Export Queue Card */}
-          <div className="flex flex-col justify-between rounded-[4px] border border-[#E3E3DF] bg-white p-5 lg:col-span-3">
+          <div className="flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-300/30 lg:col-span-3">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
                 Report Export Queue
               </p>
-              <p className="mt-2 font-mono text-3xl font-bold tabular-nums text-neutral-900">
+              <p className="mt-2 font-mono text-3xl font-extrabold tabular-nums text-slate-900">
                 {exportTargetRecords.length}
               </p>
-              <p className="mt-1 text-xs text-neutral-500">
+              <p className="mt-1 text-xs text-slate-500">
                 Rows ready for export
               </p>
             </div>
-            <div className="mt-4 flex gap-1.5 border-t border-[#ECECE8] pt-3 font-mono text-[11px] font-semibold text-neutral-700">
-              <span className="rounded-[4px] border border-[#E3E3DF] bg-[#F7F7F5] px-2 py-0.5">
-                Excel
-              </span>
-              <span className="rounded-[4px] border border-[#E3E3DF] bg-[#F7F7F5] px-2 py-0.5">
-                CSV
-              </span>
-              <span className="rounded-[4px] border border-[#E3E3DF] bg-[#F7F7F5] px-2 py-0.5">
-                PDF
-              </span>
+            <div className="mt-4 flex gap-1.5 border-t border-slate-100 pt-3 font-mono text-[11px] font-semibold text-slate-700">
+              <span className="rounded-lg bg-slate-100 px-2 py-0.5">Excel</span>
+              <span className="rounded-lg bg-slate-100 px-2 py-0.5">CSV</span>
+              <span className="rounded-lg bg-slate-100 px-2 py-0.5">PDF</span>
             </div>
           </div>
         </section>
 
         {/* 4. Full-Width Operational Attendance Log Panel */}
-        <section className="rounded-[4px] border border-[#E3E3DF] bg-white">
-          <div className="flex flex-col justify-between gap-4 border-b border-[#E3E3DF] p-5 xl:flex-row xl:items-center">
+        <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-300/30">
+          <div className="flex flex-col justify-between gap-4 border-b border-slate-200 p-6 xl:flex-row xl:items-center">
             <div className="flex flex-wrap items-center gap-3">
               <input
                 type="search"
@@ -371,7 +359,7 @@ export function AdminDashboard() {
                 }}
                 placeholder="Search employee or ID..."
                 aria-label="Search employee or ID"
-                className="w-60 rounded-[4px] border border-[#D4D4CE] bg-white px-3 py-1.5 text-xs text-neutral-900 placeholder:text-neutral-400 focus:border-[#164E33] focus:outline-none"
+                className="w-60 rounded-xl border border-slate-200 bg-slate-50/60 px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:bg-white focus:outline-none"
               />
 
               <div className="flex flex-wrap items-center gap-1.5">
@@ -385,10 +373,10 @@ export function AdminDashboard() {
                         setStatusFilter(chip);
                         setPage(1);
                       }}
-                      className={`rounded-[4px] border px-2.5 py-1 text-xs font-medium transition-colors ${
+                      className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors ${
                         active
-                          ? "border-[#164E33] bg-[#164E33] text-white"
-                          : "border-[#D4D4CE] bg-white text-neutral-700 hover:bg-[#F7F7F5]"
+                          ? "bg-brand-600 text-white shadow-sm shadow-brand-600/25"
+                          : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
                       }`}
                     >
                       {chip}
@@ -411,7 +399,7 @@ export function AdminDashboard() {
                     `Downloaded ${exportTargetRecords.length} rows (.xlsx).`
                   );
                 }}
-                className="rounded-[4px] border border-[#D4D4CE] bg-white px-3 py-1.5 text-xs font-semibold text-neutral-800 hover:bg-[#F7F7F5]"
+                className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
               >
                 Download Excel (.xlsx)
               </button>
@@ -427,14 +415,14 @@ export function AdminDashboard() {
                     `Downloaded ${exportTargetRecords.length} rows (.csv).`
                   );
                 }}
-                className="rounded-[4px] border border-[#D4D4CE] bg-white px-3 py-1.5 text-xs font-semibold text-neutral-800 hover:bg-[#F7F7F5]"
+                className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
               >
                 Download CSV
               </button>
               <button
                 type="button"
                 onClick={() => setDrawerOpen(true)}
-                className="rounded-[4px] border border-[#164E33] bg-[#EEF7F1] px-3 py-1.5 text-xs font-semibold text-[#164E33] hover:bg-[#E1F1E7]"
+                className="rounded-xl bg-brand-50 px-3 py-1.5 text-xs font-bold text-brand-700 ring-1 ring-brand-200 hover:bg-brand-100"
               >
                 In-Report Design
               </button>

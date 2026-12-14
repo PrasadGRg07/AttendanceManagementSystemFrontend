@@ -7,6 +7,6 @@ export const metadata: Metadata = {
     "Manager attendance overview, live roster monitoring, and report export.",
 };
 
-export default function AdminPage() {
+export default function AdminDashboardPage() {
   return <AdminDashboard />;
 }

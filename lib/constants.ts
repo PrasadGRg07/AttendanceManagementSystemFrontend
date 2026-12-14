@@ -1,4 +1,5 @@
-export const REDIRECT_URL = "/attendance";
+export const REDIRECT_URL = "/user/dashboard/attendance";
+export const ADMIN_REDIRECT_URL = "/admin/dashboard";
 
 export const DEMO = {
   email: "admin@attendx.com",

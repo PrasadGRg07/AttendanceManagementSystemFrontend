@@ -8,7 +8,11 @@ import type { AuthSession } from "@/lib/auth";
 import { REDIRECT_URL } from "@/lib/constants";
 import { LoginForm } from "./LoginForm";
 
-export function LoginCard() {
+export function LoginCard({
+  redirectTo = REDIRECT_URL,
+}: {
+  redirectTo?: string;
+}) {
   const router = useRouter();
   const { session, rememberedEmail, ready, saveSession } = useSession();
   const { showToast } = useToast();
@@ -16,16 +20,16 @@ export function LoginCard() {
 
   useEffect(() => {
     if (ready && session) {
-      router.replace(REDIRECT_URL);
+      router.replace(redirectTo);
     }
-  }, [ready, session, router]);
+  }, [ready, session, router, redirectTo]);
 
   const handleLoginSuccess = useCallback(
     (nextSession: AuthSession, remember: boolean) => {
       saveSession(nextSession, remember);
-      router.push(REDIRECT_URL);
+      router.push(redirectTo);
     },
-    [saveSession, router]
+    [saveSession, router, redirectTo]
   );
 
   const triggerShake = useCallback(() => {

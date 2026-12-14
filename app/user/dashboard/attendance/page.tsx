@@ -7,6 +7,6 @@ export const metadata: Metadata = {
     "Employee self-service attendance dashboard for shift tracking, monthly punctuality, and report exports.",
 };
 
-export default function AttendancePage() {
+export default function UserAttendancePage() {
   return <ShiftGridDashboard />;
 }
