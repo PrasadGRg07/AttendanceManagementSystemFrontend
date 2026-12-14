@@ -1,0 +1,62 @@
+"use client";
+
+import { useState } from "react";
+import { useToast } from "@/hooks/useToast";
+import {
+  ATTENDANCE_RECORDS,
+  EMPLOYEE_PROFILE,
+  type AttendanceRecord,
+} from "@/lib/attendance";
+import { AttendanceLogTable } from "./AttendanceLogTable";
+import { MonthlySummaryRow } from "./MonthlySummaryRow";
+import { ReportDrawer } from "./ReportDrawer";
+import { ShiftStatusBanner } from "./ShiftStatusBanner";
+import { TopNavBar, type NavTab } from "./TopNavBar";
+
+export function ShiftGridDashboard() {
+  const { showToast } = useToast();
+  const [activeTab, setActiveTab] = useState<NavTab>("My Attendance");
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [drawerRecords, setDrawerRecords] =
+    useState<AttendanceRecord[]>(ATTENDANCE_RECORDS);
+
+  const handleSelectTab = (tab: NavTab) => {
+    setActiveTab(tab);
+    if (tab !== "My Attendance") {
+      showToast(`${tab} view selected`);
+    }
+  };
+
+  const handleOpenReportDrawer = (records?: AttendanceRecord[]) => {
+    setDrawerRecords(records ?? ATTENDANCE_RECORDS);
+    setDrawerOpen(true);
+  };
+
+  return (
+    <div className="min-h-screen bg-[#F6F6F3] font-sans text-neutral-900 antialiased">
+      <TopNavBar
+        activeTab={activeTab}
+        onSelectTab={handleSelectTab}
+        onOpenReportDrawer={() => handleOpenReportDrawer(ATTENDANCE_RECORDS)}
+        initials={EMPLOYEE_PROFILE.initials}
+        employeeName={EMPLOYEE_PROFILE.name}
+      />
+
+      <main className="mx-auto max-w-[1360px] space-y-5 px-6 py-6">
+        <ShiftStatusBanner employee={EMPLOYEE_PROFILE} />
+        <MonthlySummaryRow />
+        <AttendanceLogTable
+          records={ATTENDANCE_RECORDS}
+          onOpenReportDesign={(filtered) => handleOpenReportDrawer(filtered)}
+        />
+      </main>
+
+      <ReportDrawer
+        open={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        employee={EMPLOYEE_PROFILE}
+        records={drawerRecords}
+      />
+    </div>
+  );
+}
