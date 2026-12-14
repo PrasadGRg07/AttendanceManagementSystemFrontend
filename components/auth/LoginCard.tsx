@@ -1,17 +1,29 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useCallback, useRef, useState } from "react";
 import { useSession } from "@/hooks/useSession";
 import { useToast } from "@/hooks/useToast";
+import type { AuthSession } from "@/lib/auth";
+import { REDIRECT_URL } from "@/lib/constants";
 import { LoginForm } from "./LoginForm";
 import { SuccessState } from "./SuccessState";
 
 export function LoginCard() {
+  const router = useRouter();
   const { session, rememberedEmail, ready, saveSession, clearSession } =
     useSession();
   const { showToast } = useToast();
   const cardRef = useRef<HTMLDivElement>(null);
   const [resetSignal, setResetSignal] = useState(0);
+
+  const handleLoginSuccess = useCallback(
+    (nextSession: AuthSession, remember: boolean) => {
+      saveSession(nextSession, remember);
+      router.push(REDIRECT_URL);
+    },
+    [saveSession, router]
+  );
 
   const triggerShake = useCallback(() => {
     const el = cardRef.current;
@@ -58,7 +70,7 @@ export function LoginCard() {
               key={`${ready}-${resetSignal}-${rememberedEmail ?? ""}`}
               initialEmail={rememberedEmail}
               autoFocusEmail={resetSignal > 0}
-              onSuccess={saveSession}
+              onSuccess={handleLoginSuccess}
               onValidationFail={triggerShake}
             />
           )}
