@@ -1,21 +1,24 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { useSession } from "@/hooks/useSession";
 import { useToast } from "@/hooks/useToast";
 import type { AuthSession } from "@/lib/auth";
 import { REDIRECT_URL } from "@/lib/constants";
 import { LoginForm } from "./LoginForm";
-import { SuccessState } from "./SuccessState";
 
 export function LoginCard() {
   const router = useRouter();
-  const { session, rememberedEmail, ready, saveSession, clearSession } =
-    useSession();
+  const { session, rememberedEmail, ready, saveSession } = useSession();
   const { showToast } = useToast();
   const cardRef = useRef<HTMLDivElement>(null);
-  const [resetSignal, setResetSignal] = useState(0);
+
+  useEffect(() => {
+    if (ready && session) {
+      router.replace(REDIRECT_URL);
+    }
+  }, [ready, session, router]);
 
   const handleLoginSuccess = useCallback(
     (nextSession: AuthSession, remember: boolean) => {
@@ -33,11 +36,6 @@ export function LoginCard() {
     void el.offsetWidth;
     el.classList.add("animate-shake");
   }, []);
-
-  const handleSwitchAccount = useCallback(() => {
-    clearSession();
-    setResetSignal((prev) => prev + 1);
-  }, [clearSession]);
 
   return (
     <section className="flex items-center justify-center p-5 sm:p-8 lg:p-12">
@@ -60,20 +58,12 @@ export function LoginCard() {
           ref={cardRef}
           className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-300/40 sm:p-8"
         >
-          {ready && session ? (
-            <SuccessState
-              session={session}
-              onSwitchAccount={handleSwitchAccount}
-            />
-          ) : (
-            <LoginForm
-              key={`${ready}-${resetSignal}-${rememberedEmail ?? ""}`}
-              initialEmail={rememberedEmail}
-              autoFocusEmail={resetSignal > 0}
-              onSuccess={handleLoginSuccess}
-              onValidationFail={triggerShake}
-            />
-          )}
+          <LoginForm
+            key={`${ready}-${rememberedEmail ?? ""}`}
+            initialEmail={rememberedEmail}
+            onSuccess={handleLoginSuccess}
+            onValidationFail={triggerShake}
+          />
         </div>
 
         <p className="mt-6 text-center text-xs text-slate-400">

@@ -218,9 +218,16 @@ export function LoginForm({
         <button
           type="submit"
           disabled={submitting}
-          className="flex w-full items-center justify-center rounded-xl bg-brand-600 py-3 text-sm font-bold text-white shadow-lg shadow-brand-600/30 transition hover:bg-brand-700 active:scale-[.99] disabled:cursor-not-allowed disabled:opacity-80 focus:outline-none focus:ring-4 focus:ring-brand-500/20"
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 py-3 text-sm font-bold text-white shadow-lg shadow-brand-600/30 transition hover:bg-brand-700 active:scale-[.99] disabled:cursor-not-allowed disabled:opacity-80 focus:outline-none focus:ring-4 focus:ring-brand-500/20"
         >
-          {submitting ? <Spinner /> : "Sign in"}
+          {submitting ? (
+            <>
+              <Spinner className="h-4 w-4" />
+              <span>Signing in...</span>
+            </>
+          ) : (
+            "Sign in"
+          )}
         </button>
       </form>
 
