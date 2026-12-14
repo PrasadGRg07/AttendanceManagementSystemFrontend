@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { BackendStatus } from "@/components/BackendStatus";
 
 export default function Home() {
   return (
@@ -37,6 +38,7 @@ export default function Home() {
             </a>{" "}
             center.
           </p>
+          <BackendStatus />
         </div>
         <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
           <a
