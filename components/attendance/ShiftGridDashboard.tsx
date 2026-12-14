@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useToast } from "@/hooks/useToast";
 import {
@@ -7,6 +8,7 @@ import {
   EMPLOYEE_PROFILE,
   type AttendanceRecord,
 } from "@/lib/attendance";
+import { clearStoredSession } from "@/lib/auth";
 import { AttendanceLogTable } from "./AttendanceLogTable";
 import { MonthlySummaryRow } from "./MonthlySummaryRow";
 import { ReportDrawer } from "./ReportDrawer";
@@ -14,11 +16,18 @@ import { ShiftStatusBanner } from "./ShiftStatusBanner";
 import { TopNavBar, type NavTab } from "./TopNavBar";
 
 export function ShiftGridDashboard() {
+  const router = useRouter();
   const { showToast } = useToast();
   const [activeTab, setActiveTab] = useState<NavTab>("My Attendance");
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerRecords, setDrawerRecords] =
     useState<AttendanceRecord[]>(ATTENDANCE_RECORDS);
+
+  const handleSignOut = () => {
+    clearStoredSession();
+    showToast("Signed out");
+    router.push("/");
+  };
 
   const handleSelectTab = (tab: NavTab) => {
     setActiveTab(tab);
@@ -38,6 +47,7 @@ export function ShiftGridDashboard() {
         activeTab={activeTab}
         onSelectTab={handleSelectTab}
         onOpenReportDrawer={() => handleOpenReportDrawer(ATTENDANCE_RECORDS)}
+        onSignOut={handleSignOut}
         initials={EMPLOYEE_PROFILE.initials}
         employeeName={EMPLOYEE_PROFILE.name}
       />
