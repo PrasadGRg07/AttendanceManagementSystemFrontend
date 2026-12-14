@@ -11,6 +11,7 @@ import {
 import { clearStoredSession } from "@/lib/auth";
 import { AttendanceLogTable } from "./AttendanceLogTable";
 import { LeaveRequestsView } from "./LeaveRequestsView";
+import { MobileAttendanceView } from "./MobileAttendanceView";
 import { MonthlySummaryRow } from "./MonthlySummaryRow";
 import { MyReportsView } from "./MyReportsView";
 import { ReportDrawer } from "./ReportDrawer";
@@ -42,7 +43,12 @@ export function ShiftGridDashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 font-sans text-slate-800 antialiased">
+    <>
+      <MobileAttendanceView
+        activeTab={activeTab}
+        onSelectTab={handleSelectTab}
+      />
+      <div className="hidden min-h-screen bg-slate-100 font-sans text-slate-800 antialiased md:block">
       <TopNavBar
         activeTab={activeTab}
         onSelectTab={handleSelectTab}
@@ -78,6 +84,7 @@ export function ShiftGridDashboard() {
         employee={EMPLOYEE_PROFILE}
         records={drawerRecords}
       />
-    </div>
+      </div>
+    </>
   );
 }
